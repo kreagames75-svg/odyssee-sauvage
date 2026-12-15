@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -49,3 +52,16 @@ jobs:
         with:
           name: odyssee-aab
           path: app/build/outputs/bundle/release/*.aab
+
+      - name: Publish AAB to build-output branch
+        run: |
+          git config user.email "build@odyssee-sauvage.local"
+          git config user.name "Odyssee Sauvage Build"
+          AAB_FILE=$(ls app/build/outputs/bundle/release/*.aab)
+          git checkout --orphan build-output
+          git rm -rf . > /dev/null 2>&1 || true
+          mkdir -p out
+          cp "$AAB_FILE" out/odyssee.aab
+          git add out/odyssee.aab
+          git commit -m "AAB build ${{ github.run_number }}"
+          git push -f origin build-output
