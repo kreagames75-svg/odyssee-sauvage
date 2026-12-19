@@ -8,8 +8,8 @@ android {
         applicationId "fr.odyssee.sauvage"
         minSdk 24
         targetSdk 36
-        versionCode 338
-        versionName "13.90p"
+        versionCode 339
+        versionName "13.90"
     }
 
     signingConfigs {
