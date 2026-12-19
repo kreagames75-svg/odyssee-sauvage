@@ -19478,7 +19478,7 @@ async function exportDialog(json) {
       else if (id === 'copy') api.say((await copyText(api.ta)) ? TX('Code copié ✔') : TX('Copie impossible : appuie longuement dans le cadre, puis COPIER.'));
     });
 }
-const DEV_MENUS = true;   /* mode BETA (demande de l'utilisateur, a remettre a false pour retirer l'entree BETA TEST du menu pause) */
+const DEV_MENUS = false;   /* desactive pour la version AAB (Play Store) du 2026-12-19, sur demande de l'utilisateur : le fichier maitre et l'artefact/APK gardent DEV_MENUS=true pour les tests */
 let BETA_EASY = false;   /* mis a true par l'option "EQUIPE NIV.100 + FACILE" du menu BETA TEST : plus que les combats de dresseurs/boss (voir battleFlowAsync) */
 const SAVE_EXPORT = false;   /* V591: the EXPORTER entries (title screen + SAUVER menu) are hidden for now (set to true to bring them back) */
 const SAVE_IMPORT = false;   /* V588: the IMPORTER row of the title screen is hidden for now (set to true to bring it back) */
